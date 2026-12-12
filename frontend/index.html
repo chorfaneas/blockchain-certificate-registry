@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σύστημα Πιστοποιητικών</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        button { padding: 10px 15px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; margin-top: 5px; }
+        input { padding: 8px; width: 80%; margin-top: 5px; margin-bottom: 10px; display: block; }
+        .section { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Διαχείριση Ψηφιακών Πιστοποιητικών</h2>
+
+    <button id="connectWalletBtn">Σύνδεση με MetaMask</button>
+    <p><strong>Λογαριασμός:</strong> <span id="walletAddress">Δεν έχει συνδεθεί</span></p>
+
+    <hr>
+
+    <!-- 1. Φόρμα Εγγραφής (Admin) -->
+    <div class="section">
+        <h3>1. Εγγραφή Χρήστη (Μόνο Admin)</h3>
+        <label>Διεύθυνση (Address):</label>
+        <input type="text" id="regAddress" placeholder="π.χ. 0x...">
+        <label>Όνομα:</label>
+        <input type="text" id="regName" placeholder="π.χ. Πανεπιστήμιο">
+        <label>Ρόλος (2=Issuer, 3=Holder):</label>
+        <input type="number" id="regRole" placeholder="π.χ. 2">
+        <button id="registerUserBtn">Εγγραφή</button>
+        <p><strong>Κατάσταση:</strong> <span id="regStatus">-</span></p>
+    </div>
+
+    <!-- 2. Φόρμα Έκδοσης (Issuer) -->
+    <div class="section">
+        <h3>2. Έκδοση Πιστοποιητικού (Μόνο Issuer)</h3>
+        <label>Τύπος Πιστοποιητικού:</label>
+        <input type="text" id="issueType" placeholder="π.χ. Βεβαίωση Σπουδών">
+        <label>Διεύθυνση Κατόχου (Holder Address):</label>
+        <input type="text" id="issueHolder" placeholder="π.χ. 0x...">
+        <label>Όνομα Αρχείου / Δεδομένα (για δημιουργία Hash):</label>
+        <input type="text" id="issueData" placeholder="π.χ. Αρχείο_1.pdf">
+        <label>Ημέρες Ισχύος:</label>
+        <input type="number" id="issueDays" placeholder="π.χ. 365">
+        <button id="issueCertBtn">Έκδοση</button>
+        <p><strong>Κατάσταση:</strong> <span id="issueStatus">-</span></p>
+    </div>
+
+    <!-- 3. Φόρμα Επαλήθευσης (Όλοι) -->
+    <div class="section">
+        <h3>3. Επαλήθευση Πιστοποιητικού</h3>
+        <label>ID Πιστοποιητικού ή Hash (0x...):</label>
+        <input type="text" id="certIdInput" placeholder="π.χ. 1  ή  0xabc123...">
+        <button id="verifyBtn">Έλεγχος</button>
+        <p><strong>Αποτέλεσμα:</strong> <span id="verifyResult" style="white-space: pre-wrap; display: block; margin-top: 10px;">-</span></p>
+    </div>
+    <!-- 4. Φόρμα Ανάκλησης (Revocation Officer) -->
+    <div class="section">
+        <h3>4. Ανάκληση Πιστοποιητικού (Μόνο RevocationOfficer)</h3>
+        <label>ID Πιστοποιητικού:</label>
+        <input type="number" id="revokeCertId" placeholder="π.χ. 1">
+        <label>Λόγος Ανάκλησης:</label>
+        <input type="text" id="revokeReason" placeholder="π.χ. Λάθος στοιχεία">
+        <button id="revokeCertBtn">Ανάκληση</button>
+        <p><strong>Κατάσταση:</strong> <span id="revokeStatus">-</span></p>
+    </div>
+    <!-- 5. Προβολή Πιστοποιητικών (Holder) -->
+    <div class="section">
+        <h3>5. Προβολή Πιστοποιητικών Κατόχου</h3>
+        <label>Διεύθυνση Κατόχου (Holder Address):</label>
+        <input type="text" id="holderAddressInput" placeholder="π.χ. 0x...">
+        <button id="getHolderCertsBtn">Προβολή IDs</button>
+        <p><strong>Πιστοποιητικά (IDs):</strong> <span id="holderCertsResult">-</span></p>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
